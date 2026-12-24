@@ -1,142 +1,86 @@
-# Tiến Độ Học Java Từ Gốc (Bám Sát Đề Cương BKT2)
+# Tiến Độ Học Java OOP — Đề Cương BKT2
 
-> **Mục tiêu cuối cùng:** Hiểu bản chất Java từ nền tảng, tự phân tích, vẽ sơ đồ lớp UML và tự viết code giải trọn vẹn Đề cương BKT tư cách số 2 (`Đề Cương_BKT2_Java.docx`) và bài tập Google Form (`googlehomework.txt`) mà không phụ thuộc vào AI.
+> **Mục tiêu:** Hiểu bản chất OOP trong Java và tự giải trọn vẹn các bài trong `Đề Cương_BKT2_Java.docx` (ưu tiên `5.1 → 5.10` và `6.1 → 6.6`; `6.7` để mở rộng nếu còn thời gian).
 
-**Quy tắc chuyển bài:**
-- Thang điểm mỗi buổi (**10 điểm**):
-  - Hiểu lý thuyết: **2 điểm**
-  - Đọc và phân tích code: **2 điểm**
-  - Tự viết code: **4 điểm**
-  - Xử lý trường hợp biên: **2 điểm**
-- Chỉ chuyển sang kiến thức mới khi đạt **>= 7/10** và không còn lỗ hổng nền tảng quan trọng.
+**Phương pháp học hiện tại:**
+*Xem code mẫu → Hiểu code → Chạy code → Tự viết lại → Làm bài tương tự.*
 
-**Tài liệu học đi kèm:**
-- Trang chủ học tập: [HOC_JAVA_TU_GOC.md](./HOC_JAVA_TU_GOC.md)
-- Giai đoạn 1: [docs/01_JAVA_CAN_BAN.md](./docs/01_JAVA_CAN_BAN.md)
-- Giai đoạn 2: [docs/02_LAP_TRINH_HUONG_DOI_TUONG.md](./docs/02_LAP_TRINH_HUONG_DOI_TUONG.md)
-- Giai đoạn 3: [docs/03_KE_THUA_VA_DA_HINH.md](./docs/03_KE_THUA_VA_DA_HINH.md)
-- Giai đoạn 4: [docs/04_HUONG_DAN_LUYEN_DE_BKT2.md](./docs/04_HUONG_DAN_LUYEN_DE_BKT2.md)
+**Quy tắc đánh giá:**
+- Thang điểm mỗi bài: **10 điểm**.
+- Chỉ đánh dấu **Hoàn thành** khi bạn giải thích được code và tự viết lại được những phần quan trọng.
+
+**Ghi chú về đề cương `Đề Cương_BKT2_Java.docx`:**
+- Trang 1 ghi *"Câu 3, Câu 4: Random trong 5.1 → 5.11"* (và bảng cấu trúc ghi `5.1 → 5.10`), nhưng thực tế nội dung đề cương chỉ có **10 bài** từ `5.1` đến `5.10`.
+- Phần 6 có **6 bài thi** (`6.1 → 6.6`) và **1 bài mở rộng** (`6.7`).
+- Ngoài ra có thư mục tài liệu tra cứu [docs/](./docs/) và trang chủ [HOC_JAVA_TU_GOC.md](./HOC_JAVA_TU_GOC.md).
 
 ---
 
-## 1. Trình độ đầu vào & Lỗ hổng ban đầu
+## 1. Phân loại bài & Thứ tự học từ dễ đến khó
 
-- **Trạng thái kiểm tra đầu vào:** `Chưa làm (4 câu hỏi đầu vào đang chờ bạn trả lời)`
-- **Nền tảng tự đánh giá:** Biết biến, kiểu dữ liệu, câu lệnh điều kiện, vòng lặp, mảng cơ bản, một chút tư duy C/C++.
-- **Lỗ hổng phát hiện:** *(Sẽ cập nhật sau khi chấm 4 câu đầu vào)*
+Thứ tự đề xuất: **`5.1 → 5.2 → 5.5 → 5.4 → 5.3 → 5.6 → 5.7 → 5.8 → 5.9 → 5.10 → 6.1 → 6.2 → 6.3 → 6.4 → 6.5 → 6.6`** *(mở rộng: `6.7`)*.
 
----
+*(Lý do xếp `5.5 → 5.4 → 5.3` trước `5.6–5.7`: Bài 5.5 chỉ có 3 thuộc tính và kiểm tra lương đơn giản; Bài 5.4 thêm phương thức tính tiền `getInvoiceAmount()`; Bài 5.3 thêm xử lý 3 nhánh điều kiện & thông báo lỗi trong `withdraw()`; Bài 5.6–5.7 cần kiểm tra cả trong constructor lẫn setter và hiểu khác biệt giữa `displayDate()` và `toString()`.)*
 
-## 2. Tổng quan tiến độ 4 giai đoạn
-
-| Giai đoạn | Nội dung | Tiến độ | Trạng thái |
-| :--- | :--- | :---: | :--- |
-| **Giai đoạn 1** | Java căn bản (15 bài + 5 bài thực hành tổng hợp) | 0 / 15 | Chưa bắt đầu |
-| **Giai đoạn 2** | Lập trình hướng đối tượng (15 bài) | 0 / 15 | Chưa bắt đầu |
-| **Giai đoạn 3** | Kế thừa, Trừu tượng và Đa hình (11 bài) | 0 / 11 | Chưa bắt đầu |
-| **Giai đoạn 4** | Luyện đề BKT2 (GF-1, GF-2, 5.1–5.10, 6.1–6.6, 6.7) | 0 / 19 | Chưa bắt đầu |
-
----
-
-## 3. Checklist kiến thức chi tiết
-
-### Giai đoạn 1: Java căn bản (`docs/01_JAVA_CAN_BAN.md`)
-- [ ] 1.1 Java là gì? JVM, JDK, JRE và cách Java chạy
-- [ ] 1.2 Cấu trúc chương trình Java
-- [ ] 1.3 Class `Main` và `main()`
-- [ ] 1.4 In dữ liệu với `System.out.println()`, `print()`, `printf()`
-- [ ] 1.5 Biến và kiểu dữ liệu (`int`, `double`, `float`, `char`, `boolean`)
-- [ ] 1.6 Ép kiểu (ngầm định & tường minh)
-- [ ] 1.7 Toán tử (số học, chia nguyên/thực, gán, so sánh, logic, 3 ngôi)
-- [ ] 1.8 `if/else` và `switch`
-- [ ] 1.9 Vòng lặp `for`, `while`, `do-while`
-- [ ] 1.10 Mảng một chiều (và `for-each`)
-- [ ] 1.11 `String` và xử lý chuỗi (`.equals()`, `.split()`, `String.format()`, `parse...`)
-- [ ] 1.12 `Scanner` và nhập dữ liệu (xử lý trôi dòng)
-- [ ] 1.13 Phương thức (Method)
-- [ ] 1.14 Tham số, `return` và `void`
-- [ ] 1.15 `static` ở mức nhập môn
-- [ ] TH1 – TH5: Hoàn thành 5 bài thực hành tổng hợp Giai đoạn 1
-
-### Giai đoạn 2: Lập trình hướng đối tượng (`docs/02_LAP_TRINH_HUONG_DOI_TUONG.md`)
-- [ ] 2.1 Tại sao cần OOP? (+ Đọc/vẽ nhanh sơ đồ lớp UML cơ bản)
-- [ ] 2.2 Class là gì?
-- [ ] 2.3 Object là gì?
-- [ ] 2.4 Thuộc tính và phương thức
-- [ ] 2.5 Tạo đối tượng bằng `new`
-- [ ] 2.6 Constructor
-- [ ] 2.7 Constructor không tham số và có tham số (+ gọi constructor cùng lớp `this(...)`)
-- [ ] 2.8 Từ khóa `this`
-- [ ] 2.9 `private`, `public`, `protected` (và mặc định package-private)
-- [ ] 2.10 Getter và Setter (kèm kiểm tra dữ liệu đầu vào - validation)
-- [ ] 2.11 Encapsulation (Tính đóng gói)
-- [ ] 2.12 `static` trong class
-- [ ] 2.13 `toString()` và `@Override`
-- [ ] 2.14 Mảng đối tượng (`ClassName[]`)
-- [ ] 2.15 `ArrayList` và `List`
-
-### Giai đoạn 3: Kế thừa, Trừu tượng và Đa hình (`docs/03_KE_THUA_VA_DA_HINH.md`)
-- [ ] 3.1 Tại sao cần kế thừa? (+ Ký hiệu UML `—▷`)
-- [ ] 3.2 `extends`
-- [ ] 3.3 Lớp cha và lớp con
-- [ ] 3.4 `super` (`super(...)` và `super.method()`)
-- [ ] 3.5 Override (`@Override`)
-- [ ] 3.6 Overload (nạp chồng phương thức)
-- [ ] 3.7 Lớp trừu tượng (`abstract class`) và phương thức trừu tượng (`abstract method`)
-- [ ] 3.8 Polymorphism (Đa hình)
-- [ ] 3.9 Upcasting và Downcasting
-- [ ] 3.10 `instanceof`
-- [ ] 3.11 `ArrayList` / `List` chứa đối tượng thuộc nhiều lớp khác nhau
-
-### Giai đoạn 4: Luyện đề BKT2 (`docs/04_HUONG_DAN_LUYEN_DE_BKT2.md`)
-
-**Google Form (tương tự Câu 1 + Câu 2 trong đề thi):**
-- [ ] GF-1: Hệ thống tính tiền thuê xe (`Vehicle`, `DailyVehicle`, `HourlyVehicle` + UML)
-- [ ] GF-2: Quản lý vé tham quan công viên (`Ticket`, `VIPGameTicket`, `EventTicket`, `Booking` + UML)
-
-**Phần 5 (Câu 3 + Câu 4 random trong đề thi):**
-- [ ] 5.1 Hình chữ nhật có kích thước mặc định (`Rectangle`)
-- [ ] 5.2 Hình chữ nhật với hai phương thức khởi tạo (`Rectangle`)
-- [ ] 5.3 Tài khoản ngân hàng – bổ sung `withdraw` (`Account`)
-- [ ] 5.4 Hóa đơn bán thiết bị vi tính (`Invoice`)
-- [ ] 5.5 Nhân viên và lương tháng (`Employee`)
-- [ ] 5.6 Ngày tháng năm – `displayDate()` (`Date`)
-- [ ] 5.7 Ngày tháng năm – `toString()` (`Date`)
-- [ ] 5.8 Tên trường dùng chung cho mọi sinh viên (`Student`, `static`)
-- [ ] 5.9 Đọc danh sách sinh viên vào mảng `Student[]`
-- [ ] 5.10 Mảng `Student[]` với phương thức `inputData()`
-
-**Phần 6 (Câu 5 random trong đề thi: 6.1–6.6; mở rộng: 6.7):**
-- [ ] 6.1 Hình chữ nhật và hình vuông (`Rectangle`, `Square`)
-- [ ] 6.2 Hình, hình tròn và hình chữ nhật (`Shape`, `Circle`, `Rectangle2`)
-- [ ] 6.3 Danh sách hình chữ nhật/hình vuông – in toàn bộ
-- [ ] 6.4 Danh sách hình chữ nhật/hình vuông – lọc hình vuông `area() > 10`
-- [ ] 6.5 Danh sách hình theo tên và màu – vẽ toàn bộ
-- [ ] 6.6 Danh sách hình – chỉ vẽ các hình màu `"red"`
-- [ ] 6.7 *(Mở rộng)* Quản lý tài liệu thư viện (`TaiLieu`, `Sach`, `TapChi`, `Bao`, `QuanLySach`)
+| Thứ tự | Bài | Tên bài | Nhóm kiến thức | Đã học | Tự code được | Điểm (/10) | Trạng thái |
+| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | **5.1** | Hình chữ nhật mặc định (`Rectangle`) | Class, `private`, Getter/Setter có kiểm tra | [x] | [ ] | — | Đang học |
+| 2 | **5.2** | Hình chữ nhật 2 constructor (`Rectangle`) | Constructor (không & có tham số), gọi lại setter | [ ] | [ ] | — | Chưa học |
+| 3 | **5.5** | Nhân viên và lương tháng (`Employee`) | Constructor, `this`, `toString()`, validation giữ nguyên | [ ] | [ ] | — | Chưa học |
+| 4 | **5.4** | Hóa đơn thiết bị vi tính (`Invoice`) | Constructor, validation đặt về 0/0.0, `getInvoiceAmount()` | [ ] | [ ] | — | Chưa học |
+| 5 | **5.3** | Tài khoản ngân hàng (`Account`) | Phương thức nghiệp vụ `withdraw()`, xử lý 3 nhánh | [ ] | [ ] | — | Chưa học |
+| 6 | **5.6** | Ngày tháng năm – `displayDate()` (`Date`) | Validation trong constructor & setter, `print` vs `println` | [ ] | [ ] | — | Chưa học |
+| 7 | **5.7** | Ngày tháng năm – `toString()` (`Date`) | Ghi đè `toString()` trả chuỗi ngày Việt Nam | [ ] | [ ] | — | Chưa học |
+| 8 | **5.8** | Tên trường dùng chung (`Student`) | Thành viên `static` (biến & phương thức lớp) | [ ] | [ ] | — | Chưa học |
+| 9 | **5.9** | Mảng sinh viên `Student[]` | Mảng đối tượng, `Scanner`, `split("\t")`, `parse...` | [ ] | [ ] | — | Chưa học |
+| 10 | **5.10** | Mảng `Student[]` với `inputData()` | Truyền `Scanner` vào phương thức, định dạng `"Nam"`/`"Nu"` | [ ] | [ ] | — | Chưa học |
+| 11 | **6.1** | Hình chữ nhật & hình vuông (`Rectangle`, `Square`) | Kế thừa (`extends`), `protected`, `super`, `@Override` | [ ] | [ ] | — | Chưa học |
+| 12 | **6.2** | `Shape`, `Circle`, `Rectangle2` | Kế thừa nhiều lớp con, `super.getColor()`, `draw()` | [ ] | [ ] | — | Chưa học |
+| 13 | **6.3** | Danh sách `Rectangle`/`Square` – in toàn bộ | Đa hình với `List<Rectangle>` / `ArrayList` | [ ] | [ ] | — | Chưa học |
+| 14 | **6.4** | Danh sách `Rectangle`/`Square` – lọc vuông > 10 | `instanceof`, downcasting, in tiêu đề khi rỗng | [ ] | [ ] | — | Chưa học |
+| 15 | **6.5** | Danh sách `Shape` – vẽ toàn bộ | Đa hình `List<Shape>`, so sánh chuỗi `.equals()` | [ ] | [ ] | — | Chưa học |
+| 16 | **6.6** | Danh sách `Shape` – lọc màu `"red"` | Lọc theo thuộc tính trên danh sách đa hình | [ ] | [ ] | — | Chưa học |
+| 17 | **6.7** | *(Mở rộng)* Quản lý tài liệu thư viện | Tổng hợp: kế thừa, `ArrayList<TaiLieu>`, tìm kiếm | [ ] | [ ] | — | Chưa học |
 
 ---
 
-## 4. Bảng điểm từng buổi
+## 2. Mức độ thành thạo từng chủ đề OOP
 
-| Buổi | Ngày | Kiến thức | Lý thuyết (/2) | Đọc code (/2) | Tự viết code (/4) | Trường hợp biên (/2) | Tổng (/10) | Đạt (>=7)? | Ghi chú |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 0 | — | Kiểm tra đầu vào (4 câu) | — | — | — | — | — | — | Đang chờ trả lời |
+| Chủ đề | Mức độ hiện tại | Ghi chú |
+| :--- | :--- | :--- |
+| Class và Object | Mới bắt đầu | Đang học ở Bài 5.1 |
+| Constructor | Chưa thực hành | Mặc định ở 5.1, tự viết ở 5.2 |
+| Getter và Setter | Mới bắt đầu | Đang học ở Bài 5.1 |
+| Encapsulation (Đóng gói) | Mới bắt đầu | Đang học ở Bài 5.1 |
+| Từ khóa `this` | Chưa thực hành | Sẽ gặp ở Bài 5.5, 5.4, 5.3 |
+| Từ khóa `static` | Chưa thực hành | Sẽ gặp ở Bài 5.8 |
+| `toString()` | Chưa thực hành | Sẽ gặp ở Bài 5.5, 5.4, 5.3, 5.7 |
+| Inheritance (`extends`) | Chưa học | Bắt đầu ở Bài 6.1 |
+| Từ khóa `super` | Chưa học | Bắt đầu ở Bài 6.1 |
+| Method Overriding (`@Override`) | Chưa học | Bắt đầu ở `toString()` và Bài 6.1 |
+| Polymorphism (Đa hình) | Chưa học | Bắt đầu ở Bài 6.3 |
+| `ArrayList` / `List` | Chưa học | Bắt đầu ở Bài 6.3 |
+| `instanceof` & Downcasting | Chưa học | Bắt đầu ở Bài 6.4 |
+
+---
+
+## 3. Kiến thức đã hiểu
+
+- Biến, kiểu dữ liệu cơ bản (`int`, `double`, ...).
+- Toán tử.
+- Câu lệnh điều kiện `if/else`.
+- Vòng lặp `for`, `while`.
+- Mảng cơ bản.
+- Viết chương trình Java đơn giản.
+
+---
+
+## 4. Kiến thức còn yếu
+
+*(Sẽ cập nhật sau khi bạn trả lời câu hỏi kiểm tra và nộp code bài tương tự.)*
 
 ---
 
 ## 5. Lỗi thường mắc
 
-*(Chưa có dữ liệu — sẽ ghi lại mỗi khi bạn làm bài để tránh lặp lại khi thi trên HTT.)*
-
----
-
-## 6. Bài tập đã hoàn thành
-
-*(Chưa có dữ liệu.)*
-
----
-
-## 7. Nội dung cần ôn lại
-
-*(Chưa có dữ liệu.)*
+*(Sẽ ghi lại dần theo từng bài để tránh lặp lại khi thi trên HTT — nhớ mỗi lần Check sai mất 5%!)*
