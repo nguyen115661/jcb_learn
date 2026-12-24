@@ -1,0 +1,117 @@
+Bài 1: Hệ thống tính tiền thuê xe
+
+
+Mục tiêu: Thiết kế lớp trừu tượng và áp dụng đa hình để xử lý các nghiệp vụ tính phí thuê xe khác nhau.
+
+
+Mô tả nghiệp vụ: Một công ty cho thuê xe cần quản lý việc tính phí cho khách hàng. Có 2 loại phương tiện Vehicle:
+
+- Xe tự lái theo ngày DailyVehicle: Phí thuê được tính bằng baseRate + extraFee - discount.
+
+- Xe có tài xế theo giờ HourlyVehicle: Phí thuê được tính bằng rentHours × hourlyRate.
+
+
+Yêu cầu thiết kế & Cài đặt:
+
+
+1. Phân tích và vẽ sơ đồ lớp cho hệ thống:
+
+- Xác định lớp cha trừu tượng Vehicle. Lớp này chứa các thông tin chung của phương tiện (tên xe, ngày sản xuất, mã số xe).
+
+- Xác định các lớp con DailyVehicle và HourlyVehicle. Xác định các thuộc tính và phương thức riêng cần thiết cho từng loại.
+
+- Vẽ sơ đồ lớp cho hệ thống.
+
+
+2. Cài đặt:
+
+- Viết code Java hiện thực hóa sơ đồ trên.
+
+- Trong hàm main: Cho một mảng Vehicle[] chứa thông tin các xe đang cho thuê. In ra bảng kê chi tiết (Tên xe - Loại xe - Phí thuê)
+
+
+
+Ví dụ:
+Input:
+
+3
+D Toyota Camry 1500 200 50
+H Honda Civic 80 10
+D Ford Ranger 1400 100 50
+(Dòng đầu tiên nhập vào số n là số lượng xe. Nếu là xe theo ngày: D [Tên xe] [baseRate] [extraFee] [discount]. Nếu là xe theo giờ: H [Tên xe] [rentHours] [hourlyRate])
+
+
+Output:
+
+Toyota Camry - Daily - 1650.0
+Honda Civic - Hourly - 800.0
+Ford Ranger - Daily - 1450.0
+
+Bài 2: Quản lý vé tham quan công viên
+Mục tiêu: Áp dụng lớp trừu tượng, kế thừa, đa hình và ArrayList để quản lý các loại vé khác nhau.
+
+Mô tả nghiệp vụ: Một công viên có nhiều loại vé:
+
+- Vé trò chơi cảm giác mạnh (VIPGameTicket): Giá vé được tính bằng giá gốc + 10% VAT + phí phụ thu an toàn.
+
+- Vé sự kiện (EventTicket): Giá vé được tính bằng giá gốc + phí dịch vụ.
+
+Yêu cầu thiết kế & Cài đặt:
+
+1. Phân tích và vẽ sơ đồ lớp cho hệ thống:
+
+- Thiết kế lớp cha trừu tượng Ticket, gồm các thông tin chung: mã vé, tên dịch vụ, giá gốc.
+
+- Thiết kế các lớp con VIPGameTicket và EventTicket, áp dụng quan hệ kế thừa.
+
+- Xác định các thuộc tính và phương thức riêng của từng lớp.
+
+- Phương thức getFinalPrice() được ghi đè ở các lớp con để tính giá vé.
+
+- Thiết kế lớp Booking chứa danh sách vé bằng ArrayList<Ticket>.
+
+- Vẽ sơ đồ lớp cho hệ thống.
+
+2. Cài đặt:
+
+- Viết code Java hiện thực hóa sơ đồ trên.
+
+- Trong main, nhập danh sách vé và thêm vào Booking.
+
+- In ra bảng kê chi tiết (Tên dịch vụ - Loại vé - Giá vé).
+
+- Tính tổng tiền khách phải thanh toán.
+
+- Xóa một vé khỏi Booking theo mã vé.
+
+
+
+Ví dụ:
+
+Input:
+
+5
+V V001 Roller Coaster 1000 50
+E E001 Music Show 30 5
+E E002 Magic Show 20 3
+V V002 Haunted House 500 20
+E E003 Dance Show 40 10
+E E002
+(Dòng đầu tiên nhập vào số n là số lượng vé. Các dòng tiếp theo nhập thông tin của từng vé. Dòng cuối cùng là mã vé cần xóa. Nếu là VIP Game, có cấu trúc V [Mã vé] [Tên dịch vụ] [Giá gốc] [Phí phụ thu]. Nếu là Event, có cấu trúc E [Mã vé] [Tên dịch vụ] [Giá gốc] [Phí dịch vụ].) 
+
+
+Output:
+
+Roller Coaster - VIP Game - 1150.0
+Music Show - Event - 35.0
+Magic Show - Event - 23.0
+Haunted House - VIP Game - 570.0
+Dance Show - Event - 50.0
+Total = 1828.0
+
+After removing E002:
+Roller Coaster - VIP Game - 1150.0
+Music Show - Event - 35.0
+Haunted House - VIP Game - 570.0
+Dance Show - Event - 50.0
+Total = 1805.0
